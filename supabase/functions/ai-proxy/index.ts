@@ -127,6 +127,27 @@ serve(async (req: Request) => {
       if (j.error) throw new Error(`OpenAI 오류: ${j.error.message}`);
       advice = j.choices[0].message.content;
 
+    // ── OpenRouter ───────────────────────────────
+    } else if (resolvedType === 'openrouter') {
+      const m   = model || 'openai/gpt-4o-mini';
+      const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${apiKey}`,
+          'HTTP-Referer': 'https://519-tn2020-71-bit.github.io/ace-app/',
+          'X-Title': '오늘의 우리조 에이스는?',
+        },
+        body: JSON.stringify({
+          model: m,
+          max_tokens: 1200,
+          messages: [{ role: 'user', content: prompt }],
+        }),
+      });
+      const j = await res.json();
+      if (j.error) throw new Error(`OpenRouter 오류: ${j.error.message}`);
+      advice = j.choices[0].message.content;
+
     } else {
       throw new Error(`지원하지 않는 API 종류: ${resolvedType}`);
     }

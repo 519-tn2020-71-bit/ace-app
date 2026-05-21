@@ -983,6 +983,7 @@ textarea.input { resize: vertical; min-height: 90px; line-height: 1.6; }
                 <option value="gemini">Gemini (Google AI Studio) — 무료</option>
                 <option value="claude">Claude (Anthropic)</option>
                 <option value="openai">ChatGPT (OpenAI)</option>
+                <option value="openrouter">OpenRouter (멀티 모델)</option>
               </select>
             </div>
 
@@ -2241,7 +2242,13 @@ const API_GUIDES = {
 ① <a href="https://platform.openai.com/api-keys" target="_blank" style="color:var(--brand)">platform.openai.com/api-keys</a> 접속<br>
 ② <b>Create new secret key</b> 클릭 → 키 복사 (sk-...)<br>
 ③ 유료 (사용량 과금)<br>
-🤖 기본 모델: <code>gpt-4o-mini</code>`
+🤖 기본 모델: <code>gpt-4o-mini</code>`,
+
+  openrouter: `🔑 <b>OpenRouter API 키 발급</b><br>
+① <a href="https://openrouter.ai/keys" target="_blank" style="color:var(--brand)">openrouter.ai/keys</a> 접속<br>
+② <b>Create Key</b> 클릭 → 키 복사 (sk-or-...)<br>
+③ 무료 모델 포함, 다양한 AI 선택 가능<br>
+🤖 기본 모델: <code>openai/gpt-4o-mini</code> (<a href="https://openrouter.ai/models" target="_blank" style="color:var(--brand)">모델 목록</a>)`
 };
 
 function onApiTypeChange(){
